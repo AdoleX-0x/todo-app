@@ -35,3 +35,43 @@ To-do app, Dec 15
 ### Lesson
 - The hard part is saying the steps in plain English first. The code is just translating them.
 - Reading the console error helped me: "li is not defined" meant I used the wrong name. My variable was item.
+
+## To-do app: saving tasks with localStorage (Dec 17)
+
+### Grabbing the HTML
+- The input box, button and list live in the HTML. JavaScript grabs them with getElementById so it can work with them and make the page interactive (no editing the HTML file).
+
+### addTask (runs only when I click Add)
+- The round brackets are empty because addTask doesn't need anything handed to it. It reads the box itself with input.value.
+- If the box is empty, console.log "Please enter a Task". console.log only shows in the console, never on the page.
+- Else:
+  - input.value reads what was typed. (console.log(input.value) is just a check; delete it and the app still works.)
+  - createElement("li") makes one line. I saved it in item.
+  - item.textContent = input.value writes the typed words on that line.
+  - list.appendChild(item) puts the line on the ul.
+  - tasks.push(input.value) adds the task to my tasks array.
+  - localStorage.setItem("tasks", JSON.stringify(tasks)) saves the whole array into the "tasks" box. stringify packs the array into text but keeps its shape, because the box only holds text.
+  - input.value = "" clears the box.
+  - Delete button: createElement("button"), textContent "Delete", append it to item. On click, item.remove() removes just that line.
+  - Done button: same idea, textContent "Done". On click, item.style.textDecoration = "line-through" crosses it out.
+- Every click runs addTask fresh, so each task gets its own item and its own buttons. Milk's Delete only knows milk's line.
+- button.addEventListener("click", addTask) sits outside the function. Without it, none of addTask would ever run.
+
+### Loading saved tasks (runs once, when the page opens)
+- This code sits OUTSIDE addTask, because code outside a function runs once, the moment the page opens. No click needed.
+- localStorage.getItem("tasks") grabs the whole packed text from the box in one go. I saved it in saved. The label in quotes must match setItem exactly.
+- JSON.parse(saved) unpacks the text back into a real array. I saved it in savedTasks.
+- The console.log lines for saved are just checks. Deleting them doesn't change the page.
+
+### The loop: forEach
+- savedTasks.forEach(function (task) { ... }) takes each item in the array, one at a time: index 0, then 1, then 2.
+- Each round, task means one word (milk, then bread, then eggs). task is just a name I pick; if I change it, I change it everywhere inside the loop.
+- Each round: create a line, write task on it, append it to the list, then tasks.push(task).
+- Why the push: my tasks array starts empty on every refresh. setItem copies tasks into the box and replaces what was there. Without the push, adding eggs would save only eggs and wipe milk and bread. The push refills tasks with the old ones first.
+
+### Bugs I fixed today
+- getItem(tasks) with no quotes gave null: the label needs quotes, "tasks".
+- function(tasks) in the loop hid my array and crashed with "task is not defined", which also stopped Add working. Fixed with function(task).
+
+### Lesson
+- Explaining comes first, writing from a blank file comes later. Reps close the gap.
