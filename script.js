@@ -7,13 +7,15 @@ const saved = localStorage.getItem("tasks");
 console.log(saved);
 console.log(JSON.parse(saved));
 const savedTasks = JSON.parse(saved);
-savedTasks.forEach(function(task){
+
+if (savedTasks!==null){
+    savedTasks.forEach(function(task){
     const line = document.createElement("li");
     line.textContent = task;
     list.appendChild(line);
     tasks.push(task);
 });
-
+}
 function addTask(){
     if (input.value === "") {
         console.log("Please enter a Task")
