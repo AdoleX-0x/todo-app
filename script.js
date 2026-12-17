@@ -17,6 +17,12 @@ function addTask(){
     deleteButton.addEventListener("click", function(){
         item.remove();
     })
+    const doneButton = document.createElement("button");
+    doneButton.textContent = "Done";
+    item.appendChild(doneButton);
+    doneButton.addEventListener("click", function(){
+        item.style.textDecoration = "line-through";
+    })
     }
 }
 button.addEventListener ("click", addTask);
