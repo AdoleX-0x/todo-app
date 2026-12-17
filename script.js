@@ -2,6 +2,18 @@ const input = document.getElementById("taskInput");
 const button = document.getElementById("addButton");
 const list = document.getElementById("taskList");
 
+const tasks = [];
+const saved = localStorage.getItem("tasks");
+console.log(saved);
+console.log(JSON.parse(saved));
+const savedTasks = JSON.parse(saved);
+savedTasks.forEach(function(task){
+    const line = document.createElement("li");
+    line.textContent = task;
+    list.appendChild(line);
+    tasks.push(task);
+});
+
 function addTask(){
     if (input.value === "") {
         console.log("Please enter a Task")
@@ -10,6 +22,9 @@ function addTask(){
     const item = document.createElement("li");
     item.textContent = input.value;
     list.appendChild(item);
+    tasks.push(input.value);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    console.log(tasks);
     input.value = ""
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
