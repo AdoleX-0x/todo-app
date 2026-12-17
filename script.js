@@ -11,6 +11,12 @@ function addTask(){
     item.textContent = input.value;
     list.appendChild(item);
     input.value = ""
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    item.appendChild(deleteButton);
+    deleteButton.addEventListener("click", function(){
+        item.remove();
+    })
     }
 }
 button.addEventListener ("click", addTask);
