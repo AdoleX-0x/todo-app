@@ -75,3 +75,15 @@ To-do app, Dec 15
 
 ### Lesson
 - Explaining comes first, writing from a blank file comes later. Reps close the gap.
+
+## Dec 19: Delete and Done on loaded tasks
+
+- Loaded tasks need their own Delete and Done buttons inside the forEach loop. Use the li name from the loop, not the one from addTask.
+- item.remove() only takes a task off the page. The task is still in the tasks array and in storage, so it comes back on refresh.
+- indexOf finds where something sits in an array and gives back a number. Arrays count from 0. If it can't find it, it gives -1.
+- splice(position, 1) actually removes 1 item at that position.
+- To delete for good: find the position with indexOf, remove it with splice, then save the array again with setItem.
+- task (no s) is one task's text. tasks (with s) is the whole array.
+- input.value reads the box at the moment the code runs. By the time Delete is clicked the box is empty, so I saved the text in const taskText at the top of addTask.
+- Always test with more than one item. My first Delete looked fine with one task but deleted the wrong one in storage.
+- Done isn't saved yet because storage only keeps the text. Saving it needs objects (next session).

@@ -14,6 +14,21 @@ if (savedTasks!==null){
     line.textContent = task;
     list.appendChild(line);
     tasks.push(task);
+    const deleteBut = document.createElement("button");
+    deleteBut.textContent = "Delete";
+    line.appendChild(deleteBut);
+    deleteBut.addEventListener("click", function(){
+        line.remove();
+        const position = tasks.indexOf(task);
+        tasks.splice(position, 1);
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+    });
+    const doneBut = document.createElement("button");
+    doneBut.textContent = "Done";
+    line.appendChild(doneBut);
+    doneBut.addEventListener("click", function() {
+        line.style.textDecoration = "line-through";       
+    })
 });
 }
 function addTask(){
@@ -33,12 +48,17 @@ function addTask(){
     item.appendChild(deleteButton);
     deleteButton.addEventListener("click", function(){
         item.remove();
+        const taskTest = input.value
+        const positions = tasks.indexOf(taskTest);
+        tasks.splice(positions, 1);
+        localStorage.setItem("tasks", JSON.stringify(tasks));
     })
     const doneButton = document.createElement("button");
     doneButton.textContent = "Done";
     item.appendChild(doneButton);
     doneButton.addEventListener("click", function(){
         item.style.textDecoration = "line-through";
+        localStorage.setItem("tasks", JSON.stringify(tasks));        
     })
     }
 }
